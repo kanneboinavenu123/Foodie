@@ -98,7 +98,8 @@ const SignupPage = () => {
 
           <br />
           <a href="/">Already have an account? Login</a>
-          <br /><br />
+          <br />
+          <br />
 
           <button type="submit">Signup</button>
 

@@ -19,7 +19,7 @@ const style = {
 
 function OrdersPage() {
   const [open, setOpen] = useState(false);
-  const [selectedCategories, setSelectedCategories] = useState([])
+  const [selectedCategories, setSelectedCategories] = useState([]);
   const [value, setValue] = useState("");
   const [products, setProducts] = useState(foodItems);
   const { addToCart } = useCart();
@@ -32,9 +32,9 @@ function OrdersPage() {
   // 🔍 Debounced Search
   const handleSearchChange = (e) => {
     const value = e.target.value;
-      if (value.startsWith(" ")) return;
+    if (value.startsWith(" ")) return;
     setValue(value);
-      if (debounceRef.current) clearTimeout(debounceRef.current);
+    if (debounceRef.current) clearTimeout(debounceRef.current);
     debounceRef.current = setTimeout(() => {
       const filtered = foodItems.filter((item) => {
         const matchesName = item.name
@@ -61,9 +61,7 @@ function OrdersPage() {
   const handleApplyFilter = () => {
     const filtered =
       selectedCategories.length > 0
-        ? foodItems.filter((item) =>
-            selectedCategories.includes(item.category)
-          )
+        ? foodItems.filter((item) => selectedCategories.includes(item.category))
         : foodItems;
     setProducts(filtered);
     setOpen(false);
@@ -82,7 +80,7 @@ function OrdersPage() {
           type="search"
           placeholder="Search"
           value={value}
-        //   onKeyDown={handleKeyDown}
+          //   onKeyDown={handleKeyDown}
           onChange={handleSearchChange}
         />
         <IconButton onClick={() => setOpen(true)}>
@@ -100,21 +98,21 @@ function OrdersPage() {
             </button>
           </div>
 
-            <div className="filter-categories">
-    {categories.map((category, index) => (
-      <div key={`${category}-${index}`} className="filter-category">
-        <label>
-          <input
-            type="checkbox"
-            value={category}
-            checked={selectedCategories.includes(category)}
-            onChange={handleCategoryChange}
-          />
-          {category}
-        </label>
-      </div>
-    ))}
-  </div>         
+          <div className="filter-categories">
+            {categories.map((category, index) => (
+              <div key={`${category}-${index}`} className="filter-category">
+                <label>
+                  <input
+                    type="checkbox"
+                    value={category}
+                    checked={selectedCategories.includes(category)}
+                    onChange={handleCategoryChange}
+                  />
+                  {category}
+                </label>
+              </div>
+            ))}
+          </div>
 
           <div style={{ marginTop: "1rem" }}>
             <button onClick={handleClear} className="clear-filter">
@@ -129,18 +127,18 @@ function OrdersPage() {
 
       {/* Food Cards */}
 
-<div className="menu-grid">
-  {products.map((item, index) => (
-    <div key={`${item.id}-${index}`} className="card">
-      <img src={item.img} alt={item.name} />
-      <h3>{item.name}</h3>
-      <p>₹{item.price}</p>
-      <button className="add-btn" onClick={() => addToCart(item)}>
-        Add to Cart
-      </button>
-    </div>
-  ))}
-</div>
+      <div className="menu-grid">
+        {products.map((item, index) => (
+          <div key={`${item.id}-${index}`} className="card">
+            <img src={item.img} alt={item.name} />
+            <h3>{item.name}</h3>
+            <p>₹{item.price}</p>
+            <button className="add-btn" onClick={() => addToCart(item)}>
+              Add to Cart
+            </button>
+          </div>
+        ))}
+      </div>
     </section>
   );
 }

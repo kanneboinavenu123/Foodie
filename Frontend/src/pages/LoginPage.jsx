@@ -4,29 +4,25 @@ import API_BASE_URL from "../config/app";
 
 const LoginPage = () => {
   const [formData, setFormData] = useState({
-    identifier: "",
+    email: "",
     password: "",
   });
-
   const [message, setMessage] = useState("");
   const navigate = useNavigate();
 
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+    setFormData({...formData,[e.target.name]: e.target.value });
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-     try {
+    try {
       const response = await fetch(`${API_BASE_URL}/api/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          email: formData.identifier,
+          email: formData.email,
           password: formData.password,
         }),
       });
@@ -45,19 +41,18 @@ const LoginPage = () => {
     }
   };
 
-
   return (
     <>
       <div className="loginSection">
         <div>
           <h1>LOGIN FORM</h1>
           <form className="loginForm" onSubmit={handleSubmit}>
-            <label htmlFor="identifier">Email or Username:</label>
+            <label htmlFor="email">Email:</label>
             <input
-              type="text"
-              id="identifier"
-              name="identifier"
-              value={formData.identifier}
+              type="email"
+              id="email"
+              name="email"
+              value={formData.email}
               onChange={handleChange}
               required
               autoComplete="username"
@@ -86,5 +81,3 @@ const LoginPage = () => {
 };
 
 export default LoginPage;
-
-
